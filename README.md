@@ -23,7 +23,7 @@ TODO: link do deploy · prints mobile e desktop · GIF do fluxo
 
 ## Como rodar
 
-Pré-requisito: Node.js 20.19 ou superior (o projeto usa a versão do `.nvmrc`).
+Pré-requisito: Node.js 22.22.2+, 24.15.0+ ou 26+ (o `.nvmrc` indica a 24.15.0). Versões ímpares, como a 23 e a 25, não são suportadas.
 
 ```bash
 cd react-app
@@ -42,6 +42,16 @@ TODO: instruções do `menu-html-js`
 | `VITE_API_URL` | `http://localhost:8080` | URL base da API Spring Boot |
 
 Os mocks seguem o contrato da seção 7 do desafio (`/api/clientes`, `/api/produtos`, `/api/pedidos`).
+
+Clientes, pedidos e estoque do mock ficam no `localStorage` (chave `brasa-pao:mock-db:v1`). Para recomeçar, apague a chave no DevTools.
+
+Para ver as telas de erro, rode no console do navegador e recarregue:
+
+```js
+localStorage.setItem('brasa-pao:simular', 'erro-500') // API responde 500
+localStorage.setItem('brasa-pao:simular', 'rede') // falha de rede
+localStorage.removeItem('brasa-pao:simular') // volta ao normal
+```
 
 ## Decisões de UX/UI
 
