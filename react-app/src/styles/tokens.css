@@ -1,0 +1,92 @@
+/*
+ * Tokens de design da Brasa & Pão.
+ * Toda cor, tamanho e espaçamento do app vem daqui: nada de valores soltos nos componentes.
+ *
+ * Breakpoints (CSS não aceita variáveis dentro de @media, então ficam documentados aqui):
+ *   base   → 360px em diante (mobile-first: o estilo sem media query é o do celular)
+ *   tablet → @media (min-width: 768px)
+ *   desktop → @media (min-width: 1280px)
+ */
+
+:root {
+  /* ---------- Cores da marca ---------- */
+  --cor-brasa: #c2410c; /* ação principal, preço, carrinho — 5,2:1 sobre branco */
+  --cor-brasa-escura: #9a3412; /* hover/pressionado */
+  --cor-brasa-clara: #fff1e6; /* fundo de destaque suave */
+  --cor-mostarda: #f5b700; /* selos e destaques — só como fundo, com texto carvão */
+  --cor-carvao: #1c1917; /* texto principal — 16:1 sobre creme */
+  --cor-creme: #fff8f0; /* fundo das telas */
+  --cor-papel: #ffffff; /* cards, painéis, comanda */
+
+  /* ---------- Cores de texto ---------- */
+  --cor-texto: var(--cor-carvao);
+  --cor-texto-secundario: #57534e; /* 7:1 sobre creme */
+  --cor-texto-sobre-brasa: #ffffff;
+
+  /* ---------- Bordas ---------- */
+  --cor-borda: #e7e1da;
+  --cor-borda-forte: #a8a29e;
+
+  /* ---------- Estados ---------- */
+  --cor-sucesso: #15803d; /* disponível, pedido confirmado — 5:1 sobre branco */
+  --cor-sucesso-fundo: #e8f5ec;
+  --cor-erro: #b91c1c; /* validação, esgotado — 6,5:1 sobre branco */
+  --cor-erro-fundo: #fdecec;
+  --cor-aviso-fundo: #fff4d1;
+
+  /* ---------- Foco (navegação por teclado) ---------- */
+  --foco-anel: 0 0 0 3px var(--cor-creme), 0 0 0 5px var(--cor-brasa);
+
+  /* ---------- Tipografia ---------- */
+  --fonte-titulo: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+  --fonte-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Escala fluida: cresce um pouco do celular para o desktop sem media query. */
+  --texto-xs: 0.75rem; /* 12px — legendas */
+  --texto-sm: 0.875rem; /* 14px — descrições */
+  --texto-md: 1rem; /* 16px — corpo */
+  --texto-lg: 1.125rem; /* 18px — preço no card */
+  --texto-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* títulos de seção */
+  --texto-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem); /* título da página */
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 700;
+  --peso-titulo: 800;
+
+  --altura-linha: 1.5;
+  --altura-linha-titulo: 1.15;
+
+  /* ---------- Espaçamento (escala de 4px) ---------- */
+  --espaco-1: 0.25rem; /* 4px */
+  --espaco-2: 0.5rem; /* 8px */
+  --espaco-3: 0.75rem; /* 12px */
+  --espaco-4: 1rem; /* 16px */
+  --espaco-5: 1.5rem; /* 24px */
+  --espaco-6: 2rem; /* 32px */
+  --espaco-7: 3rem; /* 48px */
+
+  /* ---------- Formas ---------- */
+  --raio-sm: 8px;
+  --raio-md: 12px; /* cards */
+  --raio-lg: 20px; /* painéis, bottom sheet */
+  --raio-pilula: 999px; /* chips de categoria, selos */
+
+  --sombra-card: 0 1px 2px rgb(68 32 10 / 0.06), 0 4px 12px rgb(68 32 10 / 0.06);
+  --sombra-elevada: 0 8px 24px rgb(68 32 10 / 0.14);
+
+  /* ---------- Toque e layout ---------- */
+  --alvo-toque: 48px; /* altura mínima de botões e campos (UX-05) */
+  --largura-max: 1200px;
+  --altura-barra-carrinho: 72px;
+
+  /* ---------- Movimento ---------- */
+  --transicao-rapida: 120ms ease-out;
+  --transicao-media: 200ms ease-out;
+
+  /* ---------- Camadas ---------- */
+  --z-barra: 10;
+  --z-painel: 20;
+  --z-toast: 30;
+}
