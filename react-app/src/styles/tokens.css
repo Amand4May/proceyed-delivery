@@ -80,6 +80,7 @@
   --alvo-toque: 48px; /* altura mínima de botões e campos (UX-05) */
   --largura-max: 1200px;
   --altura-barra-carrinho: 72px;
+  --altura-nav: 64px; /* navegação principal */
 
   /* ---------- Movimento ---------- */
   --transicao-rapida: 120ms ease-out;

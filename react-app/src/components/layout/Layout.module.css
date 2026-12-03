@@ -1,0 +1,140 @@
+/* Mobile-first: no celular a navegação fica fixa embaixo, perto do polegar. */
+
+.pagina {
+  min-height: 100dvh;
+}
+
+.pular {
+  position: absolute;
+  top: var(--espaco-2);
+  left: var(--espaco-2);
+  z-index: var(--z-toast);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-sm);
+  background: var(--cor-papel);
+  font-weight: var(--peso-forte);
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-barra);
+  background: var(--cor-carvao);
+  color: var(--cor-creme);
+}
+
+.topoConteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: var(--espaco-4);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  padding-block: var(--espaco-2);
+  color: inherit;
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-titulo);
+  text-decoration: none;
+}
+
+.marcaIcone {
+  color: var(--cor-mostarda);
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  background: var(--cor-papel);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.lista {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+
+.lista li {
+  flex: 1;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  height: var(--altura-nav);
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+  border-top: 3px solid transparent;
+}
+
+/* O NavLink marca a página atual com aria-current. Traço + negrito: não é só cor. */
+.link[aria-current='page'] {
+  color: var(--cor-brasa);
+  font-weight: var(--peso-forte);
+  border-top-color: var(--cor-brasa);
+}
+
+.conteudo {
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding: var(--espaco-5) var(--espaco-4) calc(var(--altura-nav) + var(--espaco-6));
+}
+
+.conteudo h1 {
+  font-size: var(--texto-2xl);
+  margin-bottom: var(--espaco-2);
+}
+
+@media (min-width: 768px) {
+  .topoConteudo {
+    padding-inline: var(--espaco-6);
+  }
+
+  .nav {
+    position: static;
+    background: transparent;
+    border-top: none;
+  }
+
+  .lista {
+    gap: var(--espaco-2);
+  }
+
+  .link {
+    flex-direction: row;
+    gap: var(--espaco-2);
+    padding-inline: var(--espaco-3);
+    color: var(--cor-creme);
+    font-size: var(--texto-sm);
+    border-top: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .link[aria-current='page'] {
+    color: var(--cor-mostarda);
+    border-bottom-color: var(--cor-mostarda);
+  }
+
+  .conteudo {
+    padding: var(--espaco-6);
+  }
+}
