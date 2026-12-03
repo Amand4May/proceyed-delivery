@@ -1,0 +1,21 @@
+# Dependências e builds
+node_modules/
+dist/
+coverage/
+
+# Ambiente (o .env.example é versionado; o .env não)
+.env
+.env.local
+.env.*.local
+
+# Testes E2E
+cypress/videos/
+cypress/screenshots/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
