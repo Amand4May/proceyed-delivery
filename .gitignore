@@ -19,3 +19,6 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 *.log
+
+# Contexto pessoal do Claude Code
+CLAUDE.md
