@@ -1,0 +1,28 @@
+.seletor {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-papel);
+}
+
+.botao {
+  display: grid;
+  place-items: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: none;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-brasa);
+}
+
+.botao:disabled {
+  color: var(--cor-borda-forte);
+}
+
+.valor {
+  min-width: 2ch;
+  font-weight: var(--peso-forte);
+  text-align: center;
+}

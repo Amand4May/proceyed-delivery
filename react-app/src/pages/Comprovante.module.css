@@ -1,0 +1,129 @@
+.sucesso {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+  padding: var(--espaco-4);
+  border-radius: var(--raio-md);
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.sucesso h1 {
+  margin: 0;
+}
+
+.sucesso svg {
+  flex-shrink: 0;
+}
+
+/* Comanda de papel: estreita, fonte mono e bordas serrilhadas. */
+.comanda {
+  --serrilha: radial-gradient(circle at 8px 0, transparent 6px, var(--cor-papel) 6.5px);
+
+  max-width: 420px;
+  margin-inline: auto;
+  padding: var(--espaco-5) var(--espaco-4);
+  background: var(--cor-papel);
+  box-shadow: var(--sombra-card);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-sm);
+  position: relative;
+}
+
+.comanda::before,
+.comanda::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--serrilha) 0 0 / 16px 8px repeat-x;
+}
+
+.comanda::before {
+  top: -8px;
+  transform: rotate(180deg);
+}
+
+.comanda::after {
+  bottom: -8px;
+}
+
+.topo {
+  text-align: center;
+}
+
+.marca {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-titulo);
+}
+
+.divisor {
+  margin: var(--espaco-3) 0;
+  border: none;
+  border-top: 1px dashed var(--cor-borda-forte);
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: 0;
+  list-style: none;
+}
+
+.extra {
+  display: block;
+  padding-left: var(--espaco-3);
+  color: var(--cor-texto-secundario);
+}
+
+.total {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-forte);
+}
+
+.rodape {
+  margin-top: var(--espaco-4);
+  text-align: center;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-6);
+}
+
+/* Na impressão só a comanda aparece. Margem 0 tira data e título que o navegador põe no topo. */
+@page {
+  margin: 0;
+}
+
+@media print {
+  .sucesso,
+  .acoes {
+    display: none;
+  }
+
+  .comanda {
+    max-width: none;
+    padding: 15mm;
+    box-shadow: none;
+    color: #000;
+  }
+
+  .comanda::before,
+  .comanda::after {
+    display: none;
+  }
+}

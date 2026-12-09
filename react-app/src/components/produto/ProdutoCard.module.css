@@ -1,0 +1,133 @@
+/* Mobile-first: no celular o card é horizontal (foto à esquerda) para caber mais itens. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3);
+  border-radius: var(--raio-md);
+  background: var(--cor-papel);
+  box-shadow: var(--sombra-card);
+  transition: box-shadow var(--transicao-media);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-elevada);
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--raio-sm);
+  background: var(--cor-brasa-clara);
+}
+
+.esgotado .foto {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+}
+
+.nome {
+  font-size: var(--texto-lg);
+}
+
+/* O link cobre o card inteiro, mas o botão continua clicável por cima. */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio-md);
+}
+
+.link:focus-visible {
+  box-shadow: none;
+}
+
+.link:focus-visible::after {
+  box-shadow: var(--foco-anel);
+}
+
+.descricao {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-sm);
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin-top: auto;
+  padding-top: var(--espaco-2);
+}
+
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-titulo);
+  color: var(--cor-brasa);
+}
+
+.adicionar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: none;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-brasa);
+  color: var(--cor-texto-sobre-brasa);
+}
+
+.adicionar:hover:not(:disabled) {
+  background: var(--cor-brasa-escura);
+}
+
+.adicionar:disabled {
+  background: var(--cor-borda);
+  color: var(--cor-texto-secundario);
+}
+
+/* A partir do tablet o card fica vertical, com a foto em cima. */
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .foto {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  .corpo {
+    padding: 0 var(--espaco-4) var(--espaco-4);
+  }
+}

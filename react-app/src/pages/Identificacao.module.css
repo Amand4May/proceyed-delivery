@@ -1,0 +1,68 @@
+.clientes {
+  display: grid;
+  gap: var(--espaco-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cliente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.cliente p {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-sm);
+}
+
+.formulario {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+.grupo {
+  display: grid;
+  gap: var(--espaco-4);
+  padding: 0;
+  border: none;
+}
+
+.grupo legend {
+  margin-bottom: var(--espaco-3);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-titulo);
+}
+
+@media (min-width: 768px) {
+  .clientes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .formulario {
+    max-width: 720px;
+  }
+
+  .grupo {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .grupo > * {
+    grid-column: span 6;
+  }
+
+  .metade {
+    grid-column: span 3 !important;
+  }
+
+  .terco {
+    grid-column: span 2 !important;
+  }
+
+  .doisTercos {
+    grid-column: span 4 !important;
+  }
+}

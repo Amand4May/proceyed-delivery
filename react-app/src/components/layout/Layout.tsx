@@ -1,6 +1,7 @@
 import { Flame, ReceiptText, ShoppingBag, UtensilsCrossed } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { useCarrinho } from '@/context/carrinhoContext'
 import styles from './Layout.module.css'
 
 const itensNav = [
@@ -11,6 +12,7 @@ const itensNav = [
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const { quantidadeTotal } = useCarrinho()
 
   // Cada tela nova começa do topo.
   useEffect(() => {
@@ -36,8 +38,20 @@ export default function Layout() {
               {itensNav.map(({ para, texto, Icone }) => (
                 <li key={para}>
                   <NavLink to={para} end={para === '/'} className={styles.link}>
-                    <Icone aria-hidden="true" size={22} />
+                    <span className={styles.icone}>
+                      <Icone aria-hidden="true" size={22} />
+                      {para === '/carrinho' && quantidadeTotal > 0 && (
+                        <span className={styles.contador} aria-hidden="true">
+                          {quantidadeTotal}
+                        </span>
+                      )}
+                    </span>
                     {texto}
+                    {para === '/carrinho' && quantidadeTotal > 0 && (
+                      <span className="visualmente-oculto">
+                        , {quantidadeTotal} itens
+                      </span>
+                    )}
                   </NavLink>
                 </li>
               ))}

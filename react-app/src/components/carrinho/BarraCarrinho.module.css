@@ -1,0 +1,50 @@
+/* Barra fixa acima da navegação, no celular e no tablet. */
+.barra {
+  position: fixed;
+  inset: auto var(--espaco-3) calc(var(--altura-nav) + var(--espaco-2));
+  z-index: var(--z-barra);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  min-height: var(--altura-barra-carrinho);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-lg);
+  background: var(--cor-brasa);
+  color: var(--cor-texto-sobre-brasa);
+  font-weight: var(--peso-forte);
+  text-decoration: none;
+  box-shadow: var(--sombra-elevada);
+}
+
+.barra:hover {
+  background: var(--cor-brasa-escura);
+}
+
+.qtd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.total {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-lg);
+}
+
+@media (min-width: 768px) {
+  .barra {
+    bottom: var(--espaco-4);
+    left: 50%;
+    right: auto;
+    width: min(480px, calc(100% - var(--espaco-6)));
+    transform: translateX(-50%);
+  }
+}
+
+/* No desktop o resumo fica na coluna lateral. */
+@media (min-width: 1280px) {
+  .barra {
+    display: none;
+  }
+}

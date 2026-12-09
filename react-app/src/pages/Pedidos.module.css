@@ -1,0 +1,57 @@
+.lista {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+  padding: 0;
+  list-style: none;
+}
+
+.pedido {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--espaco-1) var(--espaco-3);
+  align-items: center;
+}
+
+.numero {
+  font-size: var(--texto-lg);
+}
+
+.numero a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* O link cobre o cartão inteiro. */
+.numero a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio-md);
+}
+
+.numero a:focus-visible {
+  box-shadow: none;
+}
+
+.numero a:focus-visible::after {
+  box-shadow: var(--foco-anel);
+}
+
+.data {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-sm);
+}
+
+.total {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

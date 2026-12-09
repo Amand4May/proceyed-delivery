@@ -1,0 +1,35 @@
+.regiao {
+  position: fixed;
+  inset: auto var(--espaco-4)
+    calc(var(--altura-nav) + var(--altura-barra-carrinho) + var(--espaco-3));
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-carvao);
+  color: var(--cor-creme);
+  font-weight: var(--peso-medio);
+  box-shadow: var(--sombra-elevada);
+  animation: entrar var(--transicao-media);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (min-width: 768px) {
+  .regiao {
+    bottom: var(--espaco-5);
+  }
+}

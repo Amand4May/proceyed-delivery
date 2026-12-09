@@ -1,0 +1,105 @@
+.detalhe {
+  display: grid;
+  gap: var(--espaco-5);
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio-md);
+  background: var(--cor-brasa-clara);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-titulo);
+  color: var(--cor-brasa);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: 0;
+  border: none;
+}
+
+.grupo legend,
+.rotulo {
+  margin-bottom: var(--espaco-2);
+  font-weight: var(--peso-forte);
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  background: var(--cor-papel);
+  cursor: pointer;
+}
+
+.opcao:has(input:checked) {
+  border-color: var(--cor-brasa);
+  background: var(--cor-brasa-clara);
+}
+
+.opcao input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-brasa);
+}
+
+.opcao span:last-child {
+  margin-left: auto;
+  color: var(--cor-texto-secundario);
+}
+
+.observacao {
+  width: 100%;
+  min-height: 88px;
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-sm);
+  background: var(--cor-papel);
+  resize: vertical;
+}
+
+.ajuda {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-xs);
+}
+
+.comprar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.comprar > button {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .detalhe {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .foto {
+    position: sticky;
+    top: calc(var(--altura-nav) + var(--espaco-5));
+  }
+}

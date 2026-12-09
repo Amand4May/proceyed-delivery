@@ -1,0 +1,86 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espaco-5);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3);
+  border-radius: var(--raio-md);
+  background: var(--cor-papel);
+  box-shadow: var(--sombra-card);
+}
+
+.itemProblema {
+  outline: 2px solid var(--cor-erro);
+}
+
+.foto {
+  width: 72px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--raio-sm);
+  background: var(--cor-brasa-clara);
+}
+
+.dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.nome {
+  font-size: var(--texto-lg);
+}
+
+.extra {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-sm);
+}
+
+.problema {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  color: var(--cor-erro);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-forte);
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-2);
+}
+
+.subtotal {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+
+  .layout > :last-child {
+    position: sticky;
+    top: calc(var(--altura-nav) + var(--espaco-5));
+  }
+}
