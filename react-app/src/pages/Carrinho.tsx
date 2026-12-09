@@ -24,6 +24,11 @@ function problemaDoItem(item: ItemCarrinho, produtos: Produto[] | null) {
   return null
 }
 
+/*
+ * Carrinho: alterar quantidades, remover itens e ver o total.
+ * Também busca o cardápio atual para avisar se algum item esgotou
+ * depois de entrar no carrinho (RN-002).
+ */
 export default function Carrinho() {
   const { itens, total, dispatch } = useCarrinho()
   const { estado } = useProdutos()

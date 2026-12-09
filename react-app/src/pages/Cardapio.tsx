@@ -24,6 +24,10 @@ function Grade({ produtos }: { produtos: Produto[] }) {
   )
 }
 
+/*
+ * Tela inicial: busca, chips de categoria, "Mais pedidos" e a grade de produtos.
+ * Os filtros não chamam a API de novo: filtram a lista que já chegou.
+ */
 export default function Cardapio() {
   const { estado, tentarDeNovo } = useProdutos()
   const [busca, setBusca] = useState('')
@@ -36,6 +40,7 @@ export default function Cardapio() {
     setCategoria(null)
   }
 
+  // Decide o que mostrar abaixo dos filtros conforme o estado da busca.
   function conteudo() {
     if (estado.status === 'carregando')
       return <Carregando className={styles.grade} altura="140px" />

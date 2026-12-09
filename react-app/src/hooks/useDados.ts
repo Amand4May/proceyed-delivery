@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ApiError } from '@/api/apiClient'
 
+/**
+ * Os três estados possíveis de uma busca. Um campo "status" só, em vez de vários
+ * booleanos (carregando, temErro…), impede combinações impossíveis.
+ * O estado "vazio" é decidido na tela: sucesso com lista vazia.
+ */
 export type Estado<T> =
   | { status: 'carregando' }
   | { status: 'erro'; mensagem: string; codigoHttp?: number }
@@ -12,7 +17,11 @@ export type Estado<T> =
  * ou com useCallback), senão a busca se repete sem parar.
  */
 export function useDados<T>(buscar: (signal: AbortSignal) => Promise<T>) {
+  // Cada clique em "Tentar de novo" soma 1 e faz o useEffect rodar outra vez.
   const [tentativa, setTentativa] = useState(0)
+  // Guarda a resposta junto com a busca e a tentativa que a geraram,
+  // para saber se ela ainda vale (ver "atual" lá embaixo).
+
   const [resposta, setResposta] = useState<{
     buscar: typeof buscar
     tentativa: number
@@ -20,12 +29,14 @@ export function useDados<T>(buscar: (signal: AbortSignal) => Promise<T>) {
   }>()
 
   useEffect(() => {
+    // AbortController permite cancelar o fetch se a pessoa sair da tela antes da resposta.
     const controller = new AbortController()
     const guardar = (estado: Estado<T>) => {
       // Se a tela já saiu ou a busca mudou, a resposta é ignorada.
       if (!controller.signal.aborted) setResposta({ buscar, tentativa, estado })
     }
 
+    // then recebe duas funções: a primeira roda no sucesso, a segunda no erro.
     buscar(controller.signal).then(
       (dados) => guardar({ status: 'sucesso', dados }),
       (erro: Error) =>
@@ -36,6 +47,7 @@ export function useDados<T>(buscar: (signal: AbortSignal) => Promise<T>) {
         }),
     )
 
+    // Limpeza: o React chama esta função quando a tela sai ou antes de buscar de novo.
     return () => controller.abort()
   }, [buscar, tentativa])
 

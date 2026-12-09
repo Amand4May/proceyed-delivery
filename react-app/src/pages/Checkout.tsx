@@ -14,6 +14,10 @@ import { formatarCep, formatarTelefone } from '@/utils/formatos'
 import pagina from './pagina.module.css'
 import styles from './Checkout.module.css'
 
+/*
+ * Revisão final: endereço, itens e total, e o botão "Confirmar pedido".
+ * Se não houver cliente escolhido, volta para a identificação.
+ */
 export default function Checkout() {
   const navigate = useNavigate()
   const { itens, total, dispatch } = useCarrinho()
@@ -36,6 +40,7 @@ export default function Checkout() {
   if (!cliente) return <Navigate to="/identificacao" replace />
 
   async function confirmar() {
+    // Desabilita o botão enquanto envia, para não criar dois pedidos com dois cliques.
     setEnviando(true)
     setErro(null)
     try {

@@ -32,6 +32,11 @@ const ordem = [
   'endereco.cidade',
 ]
 
+/*
+ * Tela de identificação: escolher um cliente já cadastrado ou cadastrar um novo.
+ * Validação em duas camadas: primeiro no front (validarCliente, resposta imediata)
+ * e depois na API, que pode devolver 422 com erros por campo.
+ */
 export default function Identificacao() {
   const navigate = useNavigate()
   const [, salvarCliente] = useClienteSalvo()
@@ -63,8 +68,9 @@ export default function Identificacao() {
     if (primeiro) document.getElementById(primeiro)?.focus()
   }
 
+  // Envio do formulário: valida, cadastra na API e segue para o checkout.
   async function enviar(evento: FormEvent) {
-    evento.preventDefault()
+    evento.preventDefault() // impede o navegador de recarregar a página
     setErroGeral('')
     const encontrados = validarCliente(dados)
     if (Object.keys(encontrados).length > 0) return mostrarErros(encontrados)
