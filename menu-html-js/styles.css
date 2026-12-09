@@ -1,0 +1,528 @@
+/*
+ * Estilos do cardápio em HTML + JS puro.
+ * Mobile-first: o CSS sem @media é o do celular (360px);
+ * as @media (min-width) acrescentam o que muda no tablet e no desktop.
+ */
+
+/* ---------- Tokens: as mesmas cores e medidas do react-app ---------- */
+:root {
+  --cor-brasa: #c2410c; /* ações e preço */
+  --cor-brasa-escura: #9a3412; /* hover */
+  --cor-mostarda: #f5b700; /* selos (só como fundo) */
+  --cor-carvao: #1c1917; /* texto */
+  --cor-creme: #fff8f0; /* fundo */
+  --cor-papel: #ffffff; /* cards */
+  --cor-texto-secundario: #57534e;
+  --cor-borda: #e7e1da;
+  --cor-borda-forte: #a8a29e;
+  --cor-erro: #b91c1c;
+  --cor-erro-fundo: #fdecec;
+
+  --fonte-titulo: 'Arial Black', 'Segoe UI', system-ui, sans-serif;
+  --fonte-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+
+  --raio: 12px; /* cards */
+  --raio-pilula: 999px; /* chips e botões */
+  --alvo-toque: 48px; /* altura mínima de botões */
+  --sombra: 0 1px 2px rgb(68 32 10 / 0.06), 0 4px 12px rgb(68 32 10 / 0.06);
+  --foco: 0 0 0 3px var(--cor-creme), 0 0 0 5px var(--cor-brasa);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding não aumenta a largura dos elementos */
+  margin: 0;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+  color: var(--cor-carvao);
+  background: var(--cor-creme);
+  overflow-x: clip; /* nunca rolar para o lado */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Foco visível só para quem navega pelo teclado. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+  border-radius: 8px;
+}
+
+/* Some da tela, mas o leitor de tela continua lendo. */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Link "Pular para o conteúdo": aparece só ao receber foco pelo Tab. */
+.pular {
+  position: absolute;
+  top: var(--espaco-2);
+  left: var(--espaco-2);
+  z-index: 30;
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--cor-papel);
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  background: var(--cor-carvao);
+  color: var(--cor-creme);
+}
+
+.topo__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--espaco-3) var(--espaco-4);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+}
+
+.marca svg {
+  color: var(--cor-mostarda);
+}
+
+.topo__selo {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* ---------- Layout: uma coluna no celular ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espaco-5);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--espaco-5) var(--espaco-4) var(--espaco-6);
+}
+
+h1 {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+}
+
+.subtitulo {
+  color: var(--cor-texto-secundario);
+}
+
+/* ---------- Busca ---------- */
+.busca {
+  position: relative;
+  margin-top: var(--espaco-4);
+}
+
+.busca svg {
+  position: absolute;
+  top: 50%;
+  left: var(--espaco-4);
+  color: var(--cor-texto-secundario);
+  transform: translateY(-50%);
+  pointer-events: none; /* o clique passa para o input */
+}
+
+.busca input {
+  width: 100%;
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-4) 0 calc(var(--espaco-4) + 28px);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-papel);
+}
+
+/* ---------- Chips de categoria: roláveis no celular ---------- */
+.chips {
+  display: flex;
+  gap: var(--espaco-2);
+  margin: var(--espaco-3) calc(-1 * var(--espaco-4)) 0;
+  padding: var(--espaco-1) var(--espaco-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 var(--espaco-4);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-papel);
+  white-space: nowrap;
+}
+
+/* Chip ativo: o atributo aria-pressed é a fonte da verdade, também para o estilo. */
+.chip[aria-pressed='true'] {
+  border-color: var(--cor-carvao);
+  background: var(--cor-carvao);
+  color: var(--cor-creme);
+}
+
+.contagem {
+  margin: var(--espaco-4) 0 var(--espaco-3);
+  color: var(--cor-texto-secundario);
+  font-size: 0.875rem;
+}
+
+/* ---------- Grade de cards ---------- */
+.grade {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+/* hidden precisa vencer o display: grid acima. */
+[hidden] {
+  display: none !important;
+}
+
+.skeleton {
+  height: 140px;
+  border-radius: var(--raio);
+  background: linear-gradient(90deg, var(--cor-borda), var(--cor-papel), var(--cor-borda));
+  background-size: 200% 100%;
+  animation: brilho 1.2s ease-in-out infinite;
+}
+
+@keyframes brilho {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------- Card: horizontal no celular ---------- */
+.card {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: var(--espaco-3);
+  height: 100%;
+  padding: var(--espaco-3);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  box-shadow: var(--sombra);
+}
+
+.card__foto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #fff1e6;
+}
+
+.card--esgotado .card__foto {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.card__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.card__nome {
+  font-size: 1.125rem;
+}
+
+.card__descricao {
+  color: var(--cor-texto-secundario);
+  font-size: 0.875rem;
+}
+
+.card__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin-top: auto;
+  padding-top: var(--espaco-2);
+}
+
+.card__preco {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  color: var(--cor-brasa);
+}
+
+.selo {
+  align-self: flex-start;
+  padding: 2px var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.selo--destaque {
+  background: var(--cor-mostarda);
+  color: var(--cor-carvao);
+}
+
+.selo--esgotado {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-5);
+  border: 2px solid var(--cor-brasa);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-brasa);
+  color: #fff;
+  font-weight: 700;
+}
+
+.botao:hover:not(:disabled) {
+  background: var(--cor-brasa-escura);
+}
+
+.botao:disabled {
+  border-color: var(--cor-borda);
+  background: var(--cor-borda);
+  color: var(--cor-texto-secundario);
+}
+
+.botao--secundario {
+  background: transparent;
+  color: var(--cor-brasa);
+}
+
+.botao--secundario:hover:not(:disabled) {
+  background: #fff1e6;
+}
+
+/* ---------- Estados vazio e erro ---------- */
+.aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-6) var(--espaco-4);
+  text-align: center;
+}
+
+.aviso p {
+  color: var(--cor-texto-secundario);
+}
+
+.aviso--erro h2 {
+  color: var(--cor-erro);
+}
+
+/* ---------- Carrinho ---------- */
+.carrinho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: var(--espaco-5);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  box-shadow: var(--sombra);
+}
+
+.carrinho__vazio {
+  color: var(--cor-texto-secundario);
+}
+
+.carrinho__itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.carrinho__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.carrinho__nome {
+  font-weight: 600;
+}
+
+.carrinho__controles {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.carrinho__botao {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-papel);
+  color: var(--cor-brasa);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.carrinho__botao:disabled {
+  color: var(--cor-borda-forte);
+}
+
+.carrinho__qtd {
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: center;
+}
+
+.carrinho__subtotal {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.carrinho__total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--espaco-3);
+  border-top: 1px dashed var(--cor-borda-forte);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+}
+
+/* ---------- Toast (aviso rápido) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--espaco-5);
+  z-index: 30;
+  max-width: calc(100% - var(--espaco-6));
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-carvao);
+  color: var(--cor-creme);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 200ms,
+    transform 200ms;
+  pointer-events: none;
+}
+
+.toast--visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Tablet (768px+): cards verticais em 2 colunas ---------- */
+@media (min-width: 768px) {
+  .chips {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-4);
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .card__foto {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  .card__corpo {
+    padding: 0 var(--espaco-4) var(--espaco-4);
+  }
+}
+
+/* ---------- Desktop (1280px+): 3 colunas + carrinho fixo ao lado ---------- */
+@media (min-width: 1280px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+
+  .grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .carrinho {
+    position: sticky;
+    top: var(--espaco-5);
+  }
+}
+
+/* Respeita quem pediu menos animação no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cardápio da Brasa & Pão em HTML, CSS e JavaScript puro." />
+    <meta name="theme-color" content="#c2410c" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>Cardápio — Brasa & Pão</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <div class="topo__conteudo">
+        <span class="marca">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>
+          Brasa &amp; Pão
+        </span>
+        <span class="topo__selo">Versão HTML + JS puro</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main id="conteudo" tabindex="-1">
+        <h1>Bateu a fome?</h1>
+        <p class="subtitulo">Burgers feitos na brasa, do nosso jeito.</p>
+
+        <div role="search" class="busca">
+          <label for="busca" class="visualmente-oculto">Buscar no cardápio</label>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="busca" type="search" placeholder="Buscar burger, fritas, bebida…" autocomplete="off" />
+        </div>
+
+        <ul class="chips" id="chips" aria-label="Categorias"></ul>
+
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+
+        <!-- Os estados (carregando, erro, vazio, lista) são trocados pelo app.js. -->
+        <div id="estado-carregando" role="status" class="grade">
+          <span class="visualmente-oculto">Carregando cardápio…</span>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+
+        <div id="estado-erro" class="aviso aviso--erro" role="alert" hidden>
+          <h2>Deu ruim na cozinha</h2>
+          <p>Não conseguimos carregar o cardápio.</p>
+          <button type="button" class="botao botao--secundario" id="tentar-de-novo">Tentar de novo</button>
+        </div>
+
+        <div id="estado-vazio" class="aviso" hidden>
+          <h2>Nada por aqui…</h2>
+          <p>Tente outro nome ou outra categoria.</p>
+          <button type="button" class="botao botao--secundario" id="limpar-filtros">Limpar filtros</button>
+        </div>
+
+        <ul id="lista" class="grade" hidden></ul>
+      </main>
+
+      <aside class="carrinho" id="carrinho" aria-labelledby="titulo-carrinho">
+        <h2 id="titulo-carrinho">Seu pedido</h2>
+        <p id="carrinho-vazio" class="carrinho__vazio">Seu carrinho está vazio.</p>
+        <ul id="carrinho-itens" class="carrinho__itens"></ul>
+        <p class="carrinho__total">
+          <span>Total</span>
+          <span id="carrinho-total">R$ 0,00</span>
+        </p>
+        <button type="button" class="botao botao--secundario" id="limpar-carrinho" hidden>Esvaziar carrinho</button>
+      </aside>
+    </div>
+
+    <!-- Avisos curtos ("Adicionado ao carrinho"), anunciados pelo leitor de tela. -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <template id="modelo-card">
+      <li>
+        <article class="card">
+          <img class="card__foto" src="images/placeholder.svg" alt="" width="400" height="300" loading="lazy" />
+          <div class="card__corpo">
+            <div class="card__selos"></div>
+            <h3 class="card__nome"></h3>
+            <p class="card__descricao"></p>
+            <div class="card__rodape">
+              <span class="card__preco"></span>
+              <button type="button" class="botao card__adicionar">Adicionar</button>
+            </div>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <script src="dados.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
