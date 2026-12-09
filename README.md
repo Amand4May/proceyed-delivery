@@ -65,10 +65,6 @@ TODO: checklist concluído / pendente por requisito (RF, RN)
 
 TODO
 
-## Uso de IA
-
-TODO
-
 ## Créditos das imagens
 
 TODO
