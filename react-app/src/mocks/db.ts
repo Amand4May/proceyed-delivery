@@ -8,7 +8,7 @@
 import type { Cliente, Pedido, Produto } from '@/types'
 import cardapio from './data/cardapio.json'
 
-export const CHAVE_BANCO = 'brasa-pao:mock-db:v1'
+export const CHAVE_BANCO = 'burger-dos-dev:mock-db:v1'
 
 export interface Banco {
   produtos: Produto[]

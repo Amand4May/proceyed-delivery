@@ -3,7 +3,7 @@ import { lerSalvo } from '@/hooks/useEstadoSalvo'
 import { CarrinhoContext } from './carrinhoContext'
 import { cartReducer, totalDoCarrinho, type ItemCarrinho } from './cartReducer'
 
-const CHAVE = 'brasa-pao:carrinho'
+const CHAVE = 'burger-dos-dev:carrinho'
 
 /*
  * Deixa o carrinho disponível para todas as telas (Context),

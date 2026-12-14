@@ -3,16 +3,16 @@
  * O "*" no começo aceita qualquer origem, então funciona com qualquer VITE_API_URL.
  *
  * Para testar as telas de erro, rode no console do navegador:
- *   localStorage.setItem('brasa-pao:simular', 'erro-500')  // API responde 500
- *   localStorage.setItem('brasa-pao:simular', 'rede')      // falha de rede
- *   localStorage.removeItem('brasa-pao:simular')           // volta ao normal
+ *   localStorage.setItem('burger-dos-dev:simular', 'erro-500')  // API responde 500
+ *   localStorage.setItem('burger-dos-dev:simular', 'rede')      // falha de rede
+ *   localStorage.removeItem('burger-dos-dev:simular')           // volta ao normal
  */
 import { delay, http, HttpResponse } from 'msw'
 import type { Cliente, RespostaErroApi } from '@/types'
 import { lerBanco, proximoId, salvarBanco } from './db'
 import { criarPedido, validarDadosCliente } from './regras'
 
-export const CHAVE_SIMULACAO = 'brasa-pao:simular'
+export const CHAVE_SIMULACAO = 'burger-dos-dev:simular'
 
 /** Atraso para o estado de loading aparecer. Zero nos testes. */
 const ATRASO_MS = import.meta.env.MODE === 'test' ? 0 : 600

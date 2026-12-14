@@ -1,4 +1,4 @@
-# Brasa & Pão — Desafio Front-End Proceyed
+# Burger dos Dev — Desafio Front-End Proceyed
 
 Aplicação de delivery de uma hamburgueria artesanal fictícia, feita para o desafio técnico de Desenvolvedor(a) Front-End da Proceyed. Nível: **Júnior**.
 
@@ -55,14 +55,14 @@ Para ver o estado de erro, acrescente `?erro` no fim do endereço.
 
 Os mocks seguem o contrato da seção 7 do desafio (`/api/clientes`, `/api/produtos`, `/api/pedidos`), incluindo os erros 404, 409 (estoque insuficiente ou produto indisponível) e 422 (validação). Como a API real faria, o mock recalcula preços e total e confere o estoque: o front envia só ids e quantidades.
 
-Clientes, pedidos e estoque do mock ficam no `localStorage` (chave `brasa-pao:mock-db:v1`). Para recomeçar, apague a chave no DevTools.
+Clientes, pedidos e estoque do mock ficam no `localStorage` (chave `burger-dos-dev:mock-db:v1`). Para recomeçar, apague a chave no DevTools.
 
 Para ver as telas de erro, rode no console do navegador e recarregue:
 
 ```js
-localStorage.setItem("brasa-pao:simular", "erro-500"); // API responde 500
-localStorage.setItem("brasa-pao:simular", "rede"); // falha de rede
-localStorage.removeItem("brasa-pao:simular"); // volta ao normal
+localStorage.setItem("burger-dos-dev:simular", "erro-500"); // API responde 500
+localStorage.setItem("burger-dos-dev:simular", "rede"); // falha de rede
+localStorage.removeItem("burger-dos-dev:simular"); // volta ao normal
 ```
 
 Produtos para testar regras: **Pimenta Mostarda** está indisponível, **Churros Recheados** está sem estoque e **Fritas Cheddar e Bacon** tem só 2 unidades.
@@ -119,8 +119,28 @@ Fluxo dos dados: tela → hook → service → `apiClient` → `fetch` → MSW (
 - Não há API real: os dados vivem no `localStorage` do navegador. Trocar `VITE_USE_MOCK` para `false` usa uma API que siga o contrato.
 - Sem pagamento, login ou acompanhamento do pedido em tempo real: o status fica "Recebido".
 - O `menu-html-js` tem o cardápio e um carrinho simples, sem checkout.
-- As fotos dos produtos ainda são uma ilustração genérica.
 
 ## Créditos das imagens
+
+Fotos dos produtos: [Unsplash](https://unsplash.com), sob a [Licença Unsplash](https://unsplash.com/license) (uso gratuito, inclusive comercial). Para baixar de novo, rode `node scripts/baixar-fotos.mjs` dentro de `react-app`.
+
+| Produto                    | Foto de                                                  | Link                                                |
+| -------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
+| Clássico da Brasa          | [Stanley Kustamin](https://unsplash.com/@kyelnats)       | [Unsplash](https://unsplash.com/photos/egC8A3EWFms) |
+| Brasa Bacon                | [amirali mirhashemian](https://unsplash.com/@amir_v_ali) | [Unsplash](https://unsplash.com/photos/88YAXjnpvrM) |
+| Duplo Carvão               | [amirali mirhashemian](https://unsplash.com/@amir_v_ali) | [Unsplash](https://unsplash.com/photos/jh5XyK4Rr3Y) |
+| Smash da Chapa             | [amirali mirhashemian](https://unsplash.com/@amir_v_ali) | [Unsplash](https://unsplash.com/photos/sc5sTPMrVfk) |
+| Pimenta Mostarda           | [Ilya Mashkov](https://unsplash.com/@mashkov)            | [Unsplash](https://unsplash.com/photos/_qxbJUr9RqI) |
+| Verde Brasa                | [amirali mirhashemian](https://unsplash.com/@amir_v_ali) | [Unsplash](https://unsplash.com/photos/uhgJYtrO3fY) |
+| Combo Clássico             | [Jonathan Borba](https://unsplash.com/@jonathanborba)    | [Unsplash](https://unsplash.com/photos/cg39cG74kcg) |
+| Combo Dupla                | [Shaafi Ali](https://unsplash.com/@shaafi)               | [Unsplash](https://unsplash.com/photos/I0IXBZDEAHo) |
+| Fritas Rústicas            | [engin akyurt](https://unsplash.com/@enginakyurt)        | [Unsplash](https://unsplash.com/photos/VflFcUICykI) |
+| Onion Rings                | [Nathan Dumlao](https://unsplash.com/@nate_dumlao)       | [Unsplash](https://unsplash.com/photos/CJC8sLgahjw) |
+| Fritas Cheddar e Bacon     | [Brad](https://unsplash.com/@minimdesignco)              | [Unsplash](https://unsplash.com/photos/acx4iJr0mGA) |
+| Refrigerante Lata          | [Ambo Ampeng](https://unsplash.com/@ambo_ampeng)         | [Unsplash](https://unsplash.com/photos/nZvTEtAc024) |
+| Limonada da Casa           | [Francesca Hotchin](https://unsplash.com/@franhotchin)   | [Unsplash](https://unsplash.com/photos/p5EiqkBYIEE) |
+| Milkshake de Doce de Leite | [kimia kazemi](https://unsplash.com/@kimick)             | [Unsplash](https://unsplash.com/photos/HKNvtYSZa7E) |
+| Brownie na Chapa           | [Shivansh Sethi](https://unsplash.com/@kaaficlever)      | [Unsplash](https://unsplash.com/photos/dKT6Q7q2UKs) |
+| Churros Recheados          | [Foodie Flavours](https://unsplash.com/@foodieflavours)  | [Unsplash](https://unsplash.com/photos/d8R6skOYHUU) |
 
 Ilustração de reserva (`placeholder.svg`) feita para o projeto. Ícones: [Lucide](https://lucide.dev) (licença ISC).
