@@ -140,10 +140,6 @@ ul {
   font-size: 1.125rem;
 }
 
-.marca svg {
-  color: var(--cor-mostarda);
-}
-
 .topo__selo {
   font-size: 0.75rem;
   opacity: 0.85;

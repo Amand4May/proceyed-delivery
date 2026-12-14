@@ -1,6 +1,7 @@
-import { Flame, ReceiptText, ShoppingBag, UtensilsCrossed } from 'lucide-react'
+import { ReceiptText, ShoppingBag, UtensilsCrossed } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import Logo from '@/components/ui/Logo'
 import { useCarrinho } from '@/context/carrinhoContext'
 import styles from './Layout.module.css'
 
@@ -28,8 +29,8 @@ export default function Layout() {
       <header className={styles.topo}>
         <div className={styles.topoConteudo}>
           <Link to="/" className={styles.marca}>
-            <Flame aria-hidden="true" className={styles.marcaIcone} />
-            Brasa &amp; Pão
+            <Logo />
+            Burger dos Dev
           </Link>
 
           {/* Uma navegação só: o CSS a põe embaixo no celular e no topo no tablet. */}

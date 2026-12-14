@@ -1,5 +1,5 @@
 /*
- * Cardápio da Brasa & Pão em JavaScript puro (sem React, sem bibliotecas).
+ * Cardápio do Burger dos Dev em JavaScript puro (sem React, sem bibliotecas).
  *
  * Como o arquivo está organizado:
  *   1. Estado      → as variáveis que guardam o que a tela mostra
@@ -28,7 +28,7 @@ let categoria = null
 /** Carrinho: lista de { id, quantidade }. O preço vem sempre do produto. */
 let carrinho = lerCarrinhoSalvo()
 
-const CHAVE_CARRINHO = 'brasa-pao-html:carrinho'
+const CHAVE_CARRINHO = 'burger-dos-dev-html:carrinho'
 
 // Atalho para buscar elementos da página pelo id.
 const $ = (id) => document.getElementById(id)
@@ -72,7 +72,7 @@ function buscarProduto(id) {
 /** Lê o carrinho salvo no navegador. Se não existir ou estiver corrompido, começa vazio. */
 function lerCarrinhoSalvo() {
   try {
-    const salvo = JSON.parse(localStorage.getItem('brasa-pao-html:carrinho'))
+    const salvo = JSON.parse(localStorage.getItem('burger-dos-dev-html:carrinho'))
     return Array.isArray(salvo) ? salvo : []
   } catch {
     return []

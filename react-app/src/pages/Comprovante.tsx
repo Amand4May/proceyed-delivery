@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { EstadoErro, EstadoVazio } from '@/components/ui/Aviso'
 import Botao from '@/components/ui/Botao'
 import { classeBotao } from '@/components/ui/classeBotao'
+import Logo from '@/components/ui/Logo'
 import Skeleton from '@/components/ui/Skeleton'
 import { usePedido } from '@/hooks/usePedido'
 import type { Pedido } from '@/types'
@@ -40,7 +41,8 @@ function Comanda({ pedido, novo }: { pedido: Pedido; novo: boolean }) {
         aria-label={`Comanda do pedido ${pedido.numero}`}
       >
         <div className={styles.topo}>
-          <p className={styles.marca}>Brasa &amp; Pão</p>
+          <Logo className={styles.logo} />
+          <p className={styles.marca}>Burger dos Dev</p>
           <p>Hamburgueria artesanal</p>
         </div>
         <hr className={styles.divisor} />

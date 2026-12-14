@@ -54,6 +54,12 @@
   text-align: center;
 }
 
+.logo {
+  width: 72px;
+  height: auto;
+  margin: 0 auto var(--espaco-2);
+}
+
 .marca {
   font-family: var(--fonte-titulo);
   font-size: var(--texto-xl);
