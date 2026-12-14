@@ -5,9 +5,37 @@ Aplicação de delivery de uma hamburgueria artesanal fictícia, feita para o de
 - **`/react-app`** — jornada completa do cliente em React + TypeScript: cardápio, busca e filtros, detalhe com adicionais, carrinho, identificação, confirmação, histórico e comprovante para impressão.
 - **`/menu-html-js`** — cardápio dinâmico em HTML, CSS e JavaScript puro, sem framework.
 
-**Deploy:** TODO (link do app React) · TODO (link do menu-html-js)
+**Demonstração:** https://proceyed-delivery.vercel.app (modo mock). O `menu-html-js` abre direto do arquivo, sem instalar nada (ver [Como rodar](#menu-html-js)).
 
-TODO: prints mobile e desktop
+## Telas
+
+### Celular (mobile-first)
+
+| Cardápio                                                                     | Carrinho                                                                     | Revisão                                                                               | Comprovante                                                                        |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| <img src="docs/celular-cardapio.jpeg" alt="Cardápio no celular" width="200"> | <img src="docs/celular-carrinho.jpeg" alt="Carrinho no celular" width="200"> | <img src="docs/celular-checkout.jpeg" alt="Revisão do pedido no celular" width="200"> | <img src="docs/celular-comprovante.jpeg" alt="Comprovante no celular" width="200"> |
+
+### Desktop
+
+**Cardápio** — três colunas e o resumo do pedido numa coluna lateral fixa
+
+![Cardápio no desktop](docs/desktop-cardapio.jpeg)
+
+**Carrinho**
+
+![Carrinho no desktop](docs/desktop-carrinho.jpeg)
+
+**Revisão do pedido**
+
+![Revisão do pedido no desktop](docs/desktop-checkout.jpeg)
+
+**Comprovante em formato de comanda**
+
+![Comprovante no desktop](docs/desktop-comprovante.jpeg)
+
+**Impressão** — só a comanda vai para o papel
+
+![Prévia de impressão do comprovante](docs/desktop-impressao.jpeg)
 
 ## Tecnologias
 
@@ -119,6 +147,10 @@ Fluxo dos dados: tela → hook → service → `apiClient` → `fetch` → MSW (
 - Não há API real: os dados vivem no `localStorage` do navegador. Trocar `VITE_USE_MOCK` para `false` usa uma API que siga o contrato.
 - Sem pagamento, login ou acompanhamento do pedido em tempo real: o status fica "Recebido".
 - O `menu-html-js` tem o cardápio e um carrinho simples, sem checkout.
+
+## Uso de IA
+
+Usei o Claude (Anthropic) como assistente durante o desenvolvimento: planejamento, configuração do projeto, mocks com MSW, escrita e revisão de código. Revisei, testei e ajustei todo o resultado, e consigo explicar e alterar qualquer parte da solução.
 
 ## Créditos das imagens
 
