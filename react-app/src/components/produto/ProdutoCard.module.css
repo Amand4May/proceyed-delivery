@@ -114,6 +114,33 @@
   color: var(--cor-texto-secundario);
 }
 
+/* Coração no canto da foto. z-index para ficar acima do link que cobre o card. */
+.favorito {
+  position: absolute;
+  top: var(--espaco-4);
+  left: var(--espaco-4);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-papel);
+  color: var(--cor-carvao);
+  box-shadow: var(--sombra-card);
+  transition: transform var(--transicao-rapida);
+}
+
+.favorito:hover {
+  transform: scale(1.08);
+}
+
+/* Favoritado: coração preenchido (forma muda, não só a cor). */
+.favorito[aria-pressed='true'] {
+  color: var(--cor-brasa);
+}
+
 /* A partir do tablet o card fica vertical, com a foto em cima. */
 @media (min-width: 768px) {
   .card {
@@ -129,5 +156,11 @@
 
   .corpo {
     padding: 0 var(--espaco-4) var(--espaco-4);
+  }
+
+  .favorito {
+    top: var(--espaco-3);
+    left: auto;
+    right: var(--espaco-3);
   }
 }

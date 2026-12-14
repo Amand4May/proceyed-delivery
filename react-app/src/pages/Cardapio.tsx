@@ -1,4 +1,4 @@
-import { SearchX, Search } from 'lucide-react'
+import { Heart, SearchX, Search } from 'lucide-react'
 import { useState } from 'react'
 import BarraCarrinho from '@/components/carrinho/BarraCarrinho'
 import ResumoLateral from '@/components/carrinho/ResumoLateral'
@@ -6,6 +6,7 @@ import ProdutoCard from '@/components/produto/ProdutoCard'
 import { EstadoErro, EstadoVazio } from '@/components/ui/Aviso'
 import Botao from '@/components/ui/Botao'
 import { Carregando } from '@/components/ui/Skeleton'
+import { useFavoritos } from '@/context/favoritosContext'
 import { useProdutos } from '@/hooks/useProdutos'
 import type { CategoriaId, Produto } from '@/types'
 import { categorias, esgotado, filtrarProdutos } from '@/utils/produtos'
@@ -32,12 +33,16 @@ export default function Cardapio() {
   const { estado, tentarDeNovo } = useProdutos()
   const [busca, setBusca] = useState('')
   const [categoria, setCategoria] = useState<CategoriaId | null>(null)
+  // Chip "Favoritos": funciona junto com a categoria e a busca.
+  const [soFavoritos, setSoFavoritos] = useState(false)
+  const favoritos = useFavoritos()
 
-  const filtrando = busca.trim() !== '' || categoria !== null
+  const filtrando = busca.trim() !== '' || categoria !== null || soFavoritos
 
   function limparFiltros() {
     setBusca('')
     setCategoria(null)
+    setSoFavoritos(false)
   }
 
   // Decide o que mostrar abaixo dos filtros conforme o estado da busca.
@@ -48,8 +53,24 @@ export default function Cardapio() {
       return <EstadoErro mensagem={estado.mensagem} onTentar={tentarDeNovo} />
 
     const produtos = estado.dados
-    const encontrados = filtrarProdutos(produtos, busca, categoria)
+    const encontrados = filtrarProdutos(produtos, busca, categoria).filter(
+      (p) => !soFavoritos || favoritos.ehFavorito(p.id),
+    )
     const maisPedidos = produtos.filter((p) => p.maisPedido && !esgotado(p))
+
+    // Nenhum favorito ainda: explica como favoritar, em vez do "Nada por aqui".
+    if (soFavoritos && favoritos.ids.length === 0)
+      return (
+        <EstadoVazio
+          icone={Heart}
+          titulo="Nenhum favorito ainda"
+          texto="Toque no coração de um produto para guardar aqui."
+        >
+          <Botao variante="secundaria" onClick={limparFiltros}>
+            Ver todo o cardápio
+          </Botao>
+        </EstadoVazio>
+      )
 
     if (encontrados.length === 0)
       return (
@@ -78,7 +99,11 @@ export default function Cardapio() {
         )}
         <section aria-labelledby="titulo-lista" className={pagina.secao}>
           <h2 id="titulo-lista">
-            {categoria ? categorias.find((c) => c.id === categoria)?.nome : 'Cardápio'}
+            {categoria
+              ? categorias.find((c) => c.id === categoria)?.nome
+              : soFavoritos
+                ? 'Favoritos'
+                : 'Cardápio'}
           </h2>
           <p className={styles.contagem} aria-live="polite">
             {encontrados.length} {encontrados.length === 1 ? 'produto' : 'produtos'}
@@ -116,10 +141,29 @@ export default function Cardapio() {
             <button
               type="button"
               className={styles.chip}
-              aria-pressed={categoria === null}
-              onClick={() => setCategoria(null)}
+              aria-pressed={categoria === null && !soFavoritos}
+              onClick={() => {
+                setCategoria(null)
+                setSoFavoritos(false)
+              }}
             >
               Todos
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={styles.chip}
+              aria-pressed={soFavoritos}
+              onClick={() => setSoFavoritos(!soFavoritos)}
+            >
+              <Heart
+                aria-hidden="true"
+                size={16}
+                fill={soFavoritos ? 'currentColor' : 'none'}
+              />
+              Favoritos
+              {favoritos.ids.length > 0 && ` (${favoritos.ids.length})`}
             </button>
           </li>
           {categorias.map((c) => (

@@ -135,7 +135,7 @@ Fluxo dos dados: tela → hook → service → `apiClient` → `fetch` → MSW (
 | RF-09 Loading, erro, sucesso e vazio, sem `alert()`                         | ✅                                                                                       |
 | RF-10 Responsivo em 360, 768 e 1366 sem rolagem horizontal                  | ✅                                                                                       |
 | RF-11 Acessibilidade                                                        | ✅                                                                                       |
-| RF-12 "Mais pedidos" e animações discretas                                  | ✅ (favoritos não feitos)                                                                |
+| RF-12 Favoritos, "Mais pedidos" e animações discretas                       | ✅                                                                                       |
 | RN-001 a RN-007                                                             | ✅ — cobertas por testes em `cartReducer.test.ts`, `handlers.test.ts` e `Rotas.test.tsx` |
 
 ## Testes

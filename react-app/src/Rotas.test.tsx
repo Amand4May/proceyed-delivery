@@ -55,6 +55,23 @@ describe('cardápio', () => {
     expect(busca).toHaveValue('')
   })
 
+  it('favorita um produto e filtra pelos favoritos', async () => {
+    const user = userEvent.setup()
+    abrir('/')
+
+    await user.click(screen.getByRole('button', { name: 'Favoritos' }))
+    expect(await screen.findByText('Nenhum favorito ainda')).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Ver todo o cardápio' }))
+
+    const coracao = screen.getAllByRole('button', { name: 'Favoritar Onion Rings' })[0]
+    await user.click(coracao)
+    expect(coracao).toHaveAttribute('aria-pressed', 'true')
+
+    await user.click(screen.getByRole('button', { name: 'Favoritos (1)' }))
+    expect(screen.getByText('1 produto')).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Onion Rings' })).toBeVisible()
+  })
+
   it('não deixa adicionar produto esgotado', async () => {
     abrir('/')
     expect(
